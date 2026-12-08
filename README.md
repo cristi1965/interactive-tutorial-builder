@@ -43,6 +43,17 @@ These additions guide the implementing agent; they are not bundled UI features. 
 6. 内容、runtime、浏览器与教学设计分别验收。Verify content, runtime, browser and pedagogy independently.
 7. 自动化校验不证明真人保持率或独立迁移能力。Automated checks do not prove retention or independent transfer.
 
+## 与示例项目的关系 / Related projects
+
+| 项目 / Project | 维护范围 / Responsibility |
+|---|---|
+| [Agent 工程全景](https://github.com/cristi1965/agent-engineering-panorama) | 实际教材、网页、练习和配套源码 / The actual textbook, reader, exercises and lab sources |
+| 本仓库 / This repository | 跨项目复用的构建方法和证据校验 / Reusable authoring guidance and evidence verification |
+
+教程正文与业务代码放在教材仓库；这里只维护通用 Skill，避免两处重复更新同一套内容。其他主题课程可以使用这个 Skill，无需复制教材项目。
+
+Keep course content and business code in the course repository. Maintain generic guidance here so the same curriculum is not edited in two places. Other courses can use this skill without copying the example project.
+
 ## 安装 / Installation
 
 推荐固定版本 / Pin a version:
