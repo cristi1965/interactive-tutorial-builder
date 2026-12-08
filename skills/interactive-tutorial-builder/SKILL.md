@@ -1,11 +1,13 @@
 ---
 name: interactive-tutorial-builder
-description: Build or refactor browser-based interactive technical tutorials with prerequisite sequencing, runnable exercises, evidence-backed progress, responsive learner workflows, and content/runtime/browser/pedagogy verification. Use for web-based coding courses or hands-on browser labs; not for static documentation, PDF-only books, CLI/notebook/hardware labs, or standalone UI mockups.
+description: Build or refactor browser-based interactive technical tutorials with prerequisite sequencing, runnable exercises, evidence-backed progress, responsive learner workflows, and content/runtime/browser/pedagogy verification. Use for web-based coding courses or hands-on browser labs; not for static documentation, PDF-only books, CLI/notebook/hardware labs, or standalone UI mockups. 构建或重构浏览器交互式技术教程，覆盖先修关系、可运行练习、阅读交互、内容更新与证据验收。
 ---
 
 # Interactive Tutorial Builder
 
 Build a coherent learning system, not a collection of pages. Preserve the target project's stack and content ownership unless the user asks to replace them.
+
+构建可验证的浏览器交互式技术教程：内容连贯、练习可运行、阅读可检索、完成有证据。沿用目标项目的技术栈与内容归属。
 
 ## Inspect Before Designing
 
@@ -26,6 +28,8 @@ Model prerequisites before ordering pages. Each unit should declare a focused ne
 Do not encode a universal number of UI steps. The semantic learning loop may include observing, predicting, changing, running, explaining, debugging, and transferring; project the subset that the current lesson needs into a small number of clear interface tasks.
 
 Read [references/learning-design.md](references/learning-design.md) when creating the curriculum graph, lesson contracts, exercise ladder, feedback policy, or continuity model.
+
+When integrating platform releases, screenshots or newly discovered features, read [references/content-refresh.md](references/content-refresh.md). Audit mechanism depth, preserve provenance, and connect additions to existing units before extending the curriculum.
 
 ## Build A Thin Vertical Slice
 
@@ -48,6 +52,8 @@ Keep one primary action clear at a time. Separate cross-unit navigation from wit
 Within-unit actions such as running, checking, requesting a hint, or switching explanation/practice views must not unexpectedly change the route, whole-page scroll, or focus. Cross-unit navigation must update the URL, title, active directory item, and restore target consistently. Hidden mobile panes must not remain keyboard-focusable.
 
 Persist drafts and position only where that helps the learner resume. Treat persisted state as a convenience, not trusted proof.
+
+When implementing or auditing the reader, navigation, knowledge search, diagrams, code highlighting or emphasis, read [references/reader-design.md](references/reader-design.md). Match the reader's preferred mode, remove duplicate narration, and verify visible states as well as DOM presence.
 
 ## State Runtime Capabilities Honestly
 

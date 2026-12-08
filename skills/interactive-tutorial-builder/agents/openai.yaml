@@ -1,4 +1,4 @@
 interface:
-  display_name: "Interactive Tutorial Builder"
-  short_description: "Build evidence-backed interactive technical tutorials"
+  display_name: "互动教程构建器 / Tutorial Builder"
+  short_description: "构建可验证的互动教程 / Build verifiable tutorials"
   default_prompt: "Use $interactive-tutorial-builder to turn this technical material into a coherent, runnable learning path."
