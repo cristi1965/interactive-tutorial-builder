@@ -55,6 +55,8 @@ Persist drafts and position only where that helps the learner resume. Treat pers
 
 When implementing or auditing the reader, navigation, knowledge search, diagrams, code highlighting or emphasis, read [references/reader-design.md](references/reader-design.md). Match the reader's preferred mode, remove duplicate narration, and verify visible states as well as DOM presence.
 
+When packaging or publishing a tutorial for mobile static reading (GitHub Pages or standalone static hosting), read [references/mobile-static-publishing.md](references/mobile-static-publishing.md). Split monolithic data, lazy-load heavy diagram/runtime engines, enforce relative subpath links, provide honest static-mode reading progress without faking execution proofs, and pass the P0–P2 multi-viewport release gate.
+
 ## State Runtime Capabilities Honestly
 
 Define an adapter boundary for every executable domain. Report whether evidence comes from a static parser, fake provider, local trusted subset, operating-system sandbox, container, remote sandbox, or real service. Never promote one level's result into a stronger claim.

@@ -22,6 +22,10 @@ This repository provides a workflow, references and an evidence verifier. Reader
 
 Not intended for PDF-only books, static documentation, CLI/notebook/hardware labs or standalone UI mockups. Domain accuracy and real learner outcomes require their own evidence.
 
+## v0.3.0 更新 / What's new
+
+- **移动端静态电子书发布 / Mobile static publishing**（`references/mobile-static-publishing.md`）：完整沉淀纯前端静态书分层架构、手机端 `390px`/`375px` 零溢出适配与统一底部导航栏、首屏资源瘦身（`book-index.json` + 按章分片 + Mermaid/Dagre 懒加载 + WebP/内联 SVG 线框图）、静态模式诚实打卡降级、相对路径死链审计、`gh-pages`/静态云托管双轨发布流程，以及 P0–P2 分级 Playwright 验收门槛。Full playbook for mobile-first static book architecture, unified bottom tabbar, payload slimming, honest static-mode completion fallback, subpath link hygiene, dual-track publishing, and P0–P2 Playwright release gates.
+
 ## v0.2.0 更新 / What's new
 
 - **阅读体验 / Reader design**：连续文章、按需分区、双视图目录、知识点搜索、代码高亮、查看答案、图解播放和重点配色。Continuous prose, optional task panes, navigation views, knowledge search, highlighted code, solution access, diagram playback and restrained emphasis.
@@ -47,7 +51,8 @@ These additions guide the implementing agent; they are not bundled UI features. 
 
 | 项目 / Project | 维护范围 / Responsibility |
 |---|---|
-| [Agent 工程全景](https://github.com/cristi1965/agent-engineering-panorama) | 实际教材、网页、练习和配套源码 / The actual textbook, reader, exercises and lab sources |
+| [Agent 工程全景](https://github.com/cristi1965/agent-engineering-panorama) | 实际教材、网页、练习、移动端静态发布与配套源码 / The actual textbook, reader, exercises, mobile static site and lab sources |
+| [美股与 TradingAgents 交互电子书](https://github.com/cristi1965/us-stocks-tradingagents-book) | 静态电子书 + 零截图内联 SVG 实战工具指南（TreadView Guide）参考实现 / Static interactive book + inline SVG companion handbook reference |
 | 本仓库 / This repository | 跨项目复用的构建方法和证据校验 / Reusable authoring guidance and evidence verification |
 
 教程正文与业务代码放在教材仓库；这里只维护通用 Skill，避免两处重复更新同一套内容。其他主题课程可以使用这个 Skill，无需复制教材项目。
