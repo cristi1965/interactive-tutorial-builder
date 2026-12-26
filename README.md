@@ -76,6 +76,15 @@ Use `main` instead of `v0.2.0` to try the development branch. The installer does
 
 ## 使用示例 / Example prompts
 
+主分支提供独立的[教程色彩设计 Skill](skills/tutorial-color-design/SKILL.md)。安装时使用 `--path skills/tutorial-color-design --ref main`。教程构建器也内置可选墨绿浅色主题，两个 Skill 可单独安装。
+
+Use `$tutorial-color-design` for palette audits or `$interactive-tutorial-builder` for a complete tutorial. Both include the optional teal light theme.
+
+```text
+用 $tutorial-color-design 检查这份 HTML 的正文、目录、代码和反馈状态，给出配色建议与对比度。
+用 $interactive-tutorial-builder 构建可运行教程，阅读区使用墨绿浅色主题。
+```
+
 ```text
 用 $interactive-tutorial-builder 重构这套 Agent 教程。
 保留内容与练习契约，改进连续阅读、知识点搜索和图解，并核对机制深度。
@@ -98,6 +107,7 @@ Audit existing coverage and explain each mechanism, failure case and check.
 ```text
 skills/interactive-tutorial-builder/
   SKILL.md
+  assets/teal.css
   agents/openai.yaml
   references/
     learning-design.md
@@ -105,6 +115,10 @@ skills/interactive-tutorial-builder/
     content-refresh.md
     acceptance-and-evidence.md
   scripts/verify_tutorial_evidence.py
+skills/tutorial-color-design/
+  SKILL.md
+  agents/openai.yaml
+  assets/teal.css
 scripts/
 tests/
 ```

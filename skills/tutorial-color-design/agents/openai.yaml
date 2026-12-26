@@ -1,0 +1,4 @@
+interface:
+  display_name: "教程色彩设计 / Tutorial Color Design"
+  short_description: "设计阅读配色、练习状态与代码区，检查实际对比度"
+  default_prompt: "用 $tutorial-color-design 分析这份教程的色彩，保留品牌风格并验证正文、目录、代码和反馈状态。"

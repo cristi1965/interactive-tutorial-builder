@@ -1,0 +1,100 @@
+/* Opt in on the reader root. Map these roles to the course's own components. */
+[data-tutorial-theme="teal"] {
+  --reader-paper: #ffffff;
+  --reader-surface: #f5f8f7;
+  --reader-rail: #f6f9f8;
+  --reader-ink: #172a2a;
+  --reader-body: #344947;
+  --reader-muted: #556765;
+  --reader-line: #dce6e3;
+  --reader-action: #006f5e;
+  --reader-hover: #005748;
+  --reader-selected: #dff1eb;
+  --reader-code: #142b2e;
+  --reader-code-text: #e5f4ed;
+  --reader-error: #a33130;
+  --reader-error-bg: #fff0ef;
+  --reader-warning: #775109;
+  --reader-warning-bg: #fff8e9;
+  background: var(--reader-paper);
+  color: var(--reader-body);
+}
+
+[data-tutorial-theme="teal"] :where(h1, h2, h3) {
+  color: var(--reader-ink);
+  line-height: 1.38;
+}
+
+[data-tutorial-theme="teal"] .reader-prose {
+  max-inline-size: 44em;
+  font-size: 1rem;
+  line-height: 1.82;
+  overflow-wrap: anywhere;
+}
+
+[data-tutorial-theme="teal"] .reader-prose a {
+  color: var(--reader-action);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+[data-tutorial-theme="teal"] .reader-nav {
+  background: var(--reader-rail);
+  color: var(--reader-muted);
+}
+
+[data-tutorial-theme="teal"] .reader-nav a {
+  color: inherit;
+}
+
+[data-tutorial-theme="teal"] .reader-nav [aria-current]:not([aria-current="false"]) {
+  background: var(--reader-selected);
+  color: var(--reader-action);
+  font-weight: 600;
+}
+
+[data-tutorial-theme="teal"] .reader-primary {
+  background: var(--reader-action);
+  color: var(--reader-paper);
+}
+
+[data-tutorial-theme="teal"] .reader-primary:hover:not(:disabled) {
+  background: var(--reader-hover);
+}
+
+[data-tutorial-theme="teal"] :focus-visible {
+  outline: 3px solid var(--reader-action);
+  outline-offset: 3px;
+}
+
+[data-tutorial-theme="teal"] .reader-code {
+  background: var(--reader-code);
+  color: var(--reader-code-text);
+  overflow-x: auto;
+  font: 0.875rem/1.7 ui-monospace, Menlo, Consolas, monospace;
+}
+
+[data-tutorial-theme="teal"] .reader-code :focus-visible {
+  outline-color: var(--reader-code-text);
+}
+
+[data-tutorial-theme="teal"] [data-feedback="pass"] {
+  color: var(--reader-action);
+  background: var(--reader-selected);
+}
+
+[data-tutorial-theme="teal"] [data-feedback="error"] {
+  color: var(--reader-error);
+  background: var(--reader-error-bg);
+}
+
+[data-tutorial-theme="teal"] [data-feedback="warning"] {
+  color: var(--reader-warning);
+  background: var(--reader-warning-bg);
+}
+
+@media (max-width: 730px) {
+  [data-tutorial-theme="teal"] .reader-prose {
+    font-size: 0.9375rem;
+  }
+}

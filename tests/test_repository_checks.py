@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -37,8 +38,32 @@ class RepositoryChecksTest(unittest.TestCase):
                 self.assertTrue(CHECKER.scan_data("secret.txt", sample))
 
     def test_current_skill_structure_is_valid(self):
-        errors = VALIDATOR.validate(ROOT / "skills/interactive-tutorial-builder")
-        self.assertEqual([], errors)
+        for name in ("interactive-tutorial-builder", "tutorial-color-design"):
+            with self.subTest(name=name):
+                self.assertEqual([], VALIDATOR.validate(ROOT / "skills" / name))
+
+    def test_teal_theme_is_scoped_and_consistent(self):
+        css = (ROOT / "skills/tutorial-color-design/assets/teal.css").read_text()
+        self.assertEqual(css, (ROOT / "skills/interactive-tutorial-builder/assets/teal.css").read_text())
+        selectors = re.findall(r"^\s*([^@{}\n]+)\s*\{", css, re.M)
+        self.assertTrue(selectors)
+        for selector in selectors:
+            self.assertTrue(selector.strip().startswith('[data-tutorial-theme="teal"]'), selector)
+        colors = dict(re.findall(r"--reader-([\w-]+): #([0-9a-f]{6});", css))
+
+        def luminance(role):
+            channels = [value / 255 for value in bytes.fromhex(colors[role])]
+            linear = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in channels]
+            return sum(v * w for v, w in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+        for fg, bg in (
+            ("ink", "paper"), ("body", "paper"), ("muted", "rail"),
+            ("action", "paper"), ("action", "selected"), ("paper", "hover"),
+            ("code-text", "code"), ("error", "error-bg"), ("warning", "warning-bg"),
+        ):
+            with self.subTest(fg=fg, bg=bg):
+                low, high = sorted((luminance(fg), luminance(bg)))
+                self.assertGreaterEqual((high + 0.05) / (low + 0.05), 4.5)
 
     def test_validator_rejects_missing_reference(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -49,7 +74,7 @@ class RepositoryChecksTest(unittest.TestCase):
                 encoding="utf-8",
             )
             (skill / "agents/openai.yaml").write_text(
-                "interface:\n  default_prompt: 'Use $interactive-tutorial-builder.'\n",
+                "interface:\n  default_prompt: 'Use $demo-skill.'\n",
                 encoding="utf-8",
             )
             errors = VALIDATOR.validate(skill)

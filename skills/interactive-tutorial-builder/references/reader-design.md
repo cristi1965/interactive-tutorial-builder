@@ -31,6 +31,14 @@ Use explicit authored emphasis or a small reviewed vocabulary for fields, mechan
 
 字段、关键机制和限制条件可以使用不同颜色，但每条只强调少数位置。颜色之外保留字重提示。不能把整段染色，也不能为高亮改掉代码、题目答案或复制内容。
 
+### Optional teal theme / 可选墨绿主题
+
+For an opted-in light reader, import the bundled [teal.css](../assets/teal.css) through the course stylesheet and set `data-tutorial-theme="teal"` on the reader root. Map tokens to existing components or use `.reader-prose`, `.reader-nav`, `.reader-primary` and `.reader-code`. Keep diagrams and editors outside the prose width constraint. Switch the attribute off for other themes.
+
+保留课程已有配色。选用墨绿浅色主题时，白底用于长文，墨绿用于主操作，浅绿底加粗标明当前目录。正文链接保留下划线。目录小字用 `--reader-muted`，焦点环在深色代码区使用浅色。反馈属性 `data-feedback` 取 `pass`、`error` 或 `warning`，并提供可读的状态文字。只有真实验证通过后才标为通过。
+
+Check the actual backgrounds for text, syntax highlighting and focus indicators, including hover, selected and error states. Normal text needs 4.5:1 and essential non-text indicators need 3:1 against adjacent colors. Verify that theme switching preserves text, drafts, clipboard output and proof state.
+
 ## Diagrams and motion / 图解与动画
 
 Choose diagrams by the question: sequence for participants exchanging messages, flow for decisions, state for transitions, data for movement and relationship for structure. A graph edge is not necessarily an execution step. Use a rendering library and editable source, with a readable textual path.

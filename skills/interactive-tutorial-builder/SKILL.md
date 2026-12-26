@@ -55,6 +55,8 @@ Persist drafts and position only where that helps the learner resume. Treat pers
 
 When implementing or auditing the reader, navigation, knowledge search, diagrams, code highlighting or emphasis, read [references/reader-design.md](references/reader-design.md). Match the reader's preferred mode, remove duplicate narration, and verify visible states as well as DOM presence.
 
+For color design, follow the reader reference and preserve existing brand and theme choices. When the user selects the teal light theme, apply [assets/teal.css](assets/teal.css) to the reader only. For a palette audit without a course build, use the standalone `$tutorial-color-design` skill if installed.
+
 When packaging or publishing a tutorial for mobile static reading (GitHub Pages or standalone static hosting), read [references/mobile-static-publishing.md](references/mobile-static-publishing.md). Split monolithic data, lazy-load heavy diagram/runtime engines, enforce relative subpath links, provide honest static-mode reading progress without faking execution proofs, and pass the P0–P2 multi-viewport release gate.
 
 ## State Runtime Capabilities Honestly

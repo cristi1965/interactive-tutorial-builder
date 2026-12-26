@@ -62,7 +62,7 @@ def validate(skill_dir: Path) -> list[str]:
         errors.append("agents/openai.yaml not found")
     else:
         metadata_text = metadata.read_text(encoding="utf-8")
-        if "$interactive-tutorial-builder" not in metadata_text or "TODO" in metadata_text:
+        if f"${skill_dir.name}" not in metadata_text or "TODO" in metadata_text:
             errors.append("agents/openai.yaml is incomplete")
     return errors
 

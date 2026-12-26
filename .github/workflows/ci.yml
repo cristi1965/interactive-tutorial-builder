@@ -23,6 +23,8 @@ jobs:
       - name: Test evidence verifier
         run: python3 -m unittest discover -s tests -v
       - name: Validate skill structure
-        run: python3 scripts/validate_skill.py skills/interactive-tutorial-builder
+        run: |
+          python3 scripts/validate_skill.py skills/interactive-tutorial-builder
+          python3 scripts/validate_skill.py skills/tutorial-color-design
       - name: Check repository hygiene
         run: python3 scripts/check_repository.py
