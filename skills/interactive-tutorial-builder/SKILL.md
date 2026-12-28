@@ -61,12 +61,14 @@ Bound input, output, time, concurrency, filesystem, network, process cleanup and
 
 ## Verify Four Independent Layers
 
-Read [references/acceptance-and-evidence.md](references/acceptance-and-evidence.md) before implementing acceptance or claiming completion. Verify the same candidate separately:
+Read [references/acceptance-and-evidence.md](references/acceptance-and-evidence.md) before implementing acceptance or claiming completion. Verify the applicable layers separately against the same candidate:
 
 1. Content: schema, prerequisites, identifiers, examples, answer keys, feedback and coverage.
 2. Runtime: learner submission, starter failure, solution success, realistic errors, limits, cleanup and proof binding.
 3. Browser: responsive reading, search/Back, navigation, keyboard/focus, persistence and feedback/retry/progress paths.
 4. Pedagogy: prerequisite gaps, cognitive load, authentic tasks, distractors, hint dependency, independent practice and transfer.
+
+For a declared static-only release without real execution, verify content, browser and applicable pedagogy, and record runtime as not applicable outside the passing manifest. Where real execution is promised but untested, unavailable or failed, report unverified or failed according to the actual result. Claim full four-layer acceptance only when all four required layers have genuinely passed on the same candidate.
 
 Record actual actions and observable results. Keyboard traps, false completion claims and broken core learner paths block release. Use `scripts/verify_tutorial_evidence.py` when adopting the documented manifest; its integrity checks do not establish teaching effectiveness.
 

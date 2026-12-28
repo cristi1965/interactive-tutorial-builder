@@ -10,7 +10,7 @@ Check schema validity, stable unit/section/question/choice identifiers, prerequi
 
 ### Runtime
 
-Execute the exact learner submission path and trusted tests in an isolated workspace appropriate to the risk. Cover:
+For a release that promises real execution, execute the exact learner submission path and trusted tests in an isolated workspace appropriate to the risk. Cover:
 
 - intended starter failure or incompleteness;
 - reference solution success;
@@ -20,9 +20,23 @@ Execute the exact learner submission path and trusted tests in an isolated works
 - network, filesystem, and dependency policy;
 - stale, expired, replayed, or cross-unit proof rejection.
 
+#### Runtime status and release scope
+
+Declare the scope of each candidate and use the same status in the delivery report:
+
+| Release scope or actual result | Runtime status and allowed claim |
+|---|---|
+| Real execution is provided and its runtime acceptance was actually performed and passed. | Report the real runtime pass at its declared capability level, with evidence from the candidate. Claim full four-layer acceptance only after content, runtime, browser and pedagogy have all passed against the same candidate. |
+| The declared release is static-only and intentionally provides no real execution. | Mark real runtime **Not applicable: this release does not provide an execution runner** in the release summary or a separate scope report. The static edition may ship once content, browser and applicable pedagogy checks pass. Claim only static-scope acceptance. |
+| Real execution is promised but was not tested, is unavailable or its tests failed. | Report **Unverified** if execution could not be established or tested, or **Fail** if runtime acceptance failed. Report the cause. A browser-validated fallback does not satisfy the promised runtime acceptance, and a missing or broken runner does not make runtime inapplicable. |
+
+A static host may still support real browser or remote execution. Determine applicability from the declared release capabilities, not the hosting method.
+
 ### Browser
 
 Test the actual served candidate using the following learner scenarios. Cover desktop and mobile reading, route/title/directory agreement, keyboard and focus behavior, editor changes, pending states, error recovery, saved drafts, refresh, and the complete learner loop.
+
+For a declared static-only release, test the actual served candidate with execution unavailable. Verify the before-action limitation and working alternatives (copy code or actionable runner setup), reading markers, applicable static self-checks and restored drafts. Record those results under browser acceptance, with applicable content and pedagogy evidence recorded separately. These checks support static-scope acceptance and do not establish a runtime pass.
 
 Accessibility automation is necessary but incomplete. Include heading order, accessible names, focus visibility, hidden-pane focusability, reduced motion, zoom/reflow, and touch target checks appropriate to the product.
 
@@ -121,11 +135,19 @@ Minimal report body:
 }
 ```
 
-Only `status` and `candidate_sha256` are required by the verifier. The project owns the schema and quality of the remaining evidence; include the actual commands/actions, assertions, observations, artifacts and limitations for relevant scenarios. Keep manifest version 1 and the four-layer contract. A scoped static release may omit an inapplicable real-runtime feature and explicitly validate its unavailable-runner experience; do not generate a runtime-pass report implying execution when it was not tested. The full manifest may pass only when all four required layers have valid, scoped evidence.
+Only `status` and `candidate_sha256` are required by the verifier. The project owns the schema and quality of the remaining evidence. Include actual commands/actions, assertions, observations, artifacts and limitations for relevant scenarios.
+
+Manifest v1 requires all four existing layers and a genuine `pass` for each on the same candidate. It does not accept an `n/a` layer status in a passing manifest. For a declared static-only release, record runtime as not applicable in the release summary or separate scope report and publish using the static-scope evidence described above. Do not submit the static-only release as a complete passing v1 manifest. Never supply an empty runtime report, a static fallback check or simulated results as `runtime: pass`. For real execution that was promised but unverified or failed, report that status outside the passing manifest until the required checks succeed.
+
+Example static-scope delivery claim:
+
+> 静态范围验收通过：内容、浏览器和适用教学场景已验证；真实执行不适用（本版本不提供执行器）；未声明完整四层验收通过。
+>
+> Static-scope acceptance passed: content, browser and applicable pedagogy were verified. Real execution is not applicable because this release provides no runner. Full four-layer acceptance is not claimed.
 
 ## Review Scale
 
-- Small, low-risk tutorial: focused content/runtime checks plus one browser and pedagogy pass.
+- Small, low-risk tutorial: focused content checks, the required runtime checks when real execution is promised, and one browser and applicable pedagogy pass. For static-only releases, use the static-scope checks and report runtime as not applicable outside a passing manifest.
 - Multi-route or book-length course: two independent review passes, with the second using a fresh context to find regressions.
 - Regulated or safety-relevant subject: qualified domain review and explicit ownership of professional claims.
 
@@ -140,4 +162,4 @@ Report each result with its scope:
 - “No automated accessibility violations were found” is not “the site is fully accessible.”
 - “Independent pedagogy review passed” is not “learners will retain and transfer the skill.”
 
-List unavailable checks and residual risk rather than silently treating them as passes.
+Report passing, unverified, failed and genuinely inapplicable checks with their scope and reasons. Include residual risks and use the runtime and release-scope status defined above consistently in the delivery report.

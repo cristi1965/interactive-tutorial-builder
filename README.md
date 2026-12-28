@@ -52,7 +52,7 @@ These additions guide the implementing agent; they are not bundled UI features. 
 3. 页面结构服从长读、查阅与练习任务，按需使用分栏和导航。Let the learner task determine the layout, panes and navigation.
 4. 起始代码应暴露目标问题，参考答案应通过可信测试。The starter should expose the intended problem; the reference solution should pass trusted tests.
 5. 区分已读、静态自测、真实运行验证、历史通过和当前草稿状态。Distinguish reading, static self-check, verified execution, historical passes and current drafts.
-6. 内容、runtime、浏览器与教学设计分别验收；用真实用户动作和可观察结果核对核心路径。Verify content, runtime, browser and pedagogy independently using actual actions and observable outcomes.
+6. 内容、运行、浏览器与教学设计分别验收。纯静态版未提供真实执行时可按静态范围发布，报告运行不适用；完整四层验收须四层实际通过。Verify applicable layers independently using actual actions and observable outcomes. A static-only release can report static-scope acceptance with real runtime not applicable. Full four-layer acceptance requires all four layers to pass.
 7. 自动化校验不证明真人保持率或独立迁移能力。Automated checks do not prove retention or independent transfer.
 
 ## 与示例项目的关系 / Related projects
@@ -69,18 +69,24 @@ Keep course content and business code in the course repository. Maintain generic
 
 ## 安装 / Installation
 
-推荐固定版本 / Pin a version:
+推荐使用已推送至 GitHub 的固定提交，包含新版阅读、搜索、练习反馈和进度规则。
+
+Recommended pinned GitHub commit with the updated reading, search, exercise-feedback and progress guidance.
 
 ```sh
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
   --repo cristi1965/interactive-tutorial-builder \
   --path skills/interactive-tutorial-builder \
-  --ref v0.2.0
+  --ref 0a04ca69a34bdb04258c876c766663f325e66040
 ```
 
-试用主分支可将 `v0.2.0` 改为 `main`。安装器不会覆盖已有目录；升级时先备份并移走旧 Skill，再安装。新的对话中可使用更新版本。
+如需试用之后的改动，可将 `--ref` 改为 `main`（可变化的开发版）。旧标签 `v0.2.0` 不包含本次阅读、搜索、练习反馈和进度规则更新。
 
-Use `main` instead of `v0.2.0` to try the development branch. The installer does not overwrite an existing directory: back up and move the old skill before upgrading, then start a new conversation.
+To try later changes, replace the pinned `--ref` with `main`, the moving development branch. The older tag `v0.2.0` predates the reading, search, exercise-feedback and progress updates.
+
+安装器不会覆盖已有目录。升级时先备份并移走旧 Skill，再运行安装命令，开启新对话使用更新后的版本。
+
+The installer does not overwrite an existing directory. To upgrade, back up and move the old skill, run the installation command, then start a new conversation.
 
 ## 使用示例 / Example prompts
 
