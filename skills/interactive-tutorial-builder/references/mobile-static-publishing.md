@@ -8,33 +8,33 @@ Use this reference when turning an interactive tutorial or companion system hand
 
 Separate reading surfaces, structured data, and optional local execution cleanly so the site works standalone from any static host or subpath:
 
-- **Core reader (`index.html` + SPA module)**: primary curriculum, dual navigation views (progression & capability), knowledge search, progress indicator, and reading/practice panes.
+- **Core reader (`index.html` + SPA module)**: primary curriculum with a canonical order, optional capability grouping, knowledge search, labeled progress and task-appropriate reading/practice surfaces.
 - **Companion pages (`maps.html`, `library.html`, `model-guide/`, `references/`, `*-guide.html`)**: focused entry points for system maps, deep libraries, Q&A radars, or companion-tool handbooks (such as a pure-static architecture guide for a local desktop/server app).
 - **Structured data (`data/`)**: generated index + lazy-loaded chapter chunks rather than one monolithic startup bundle.
 - **Optional desktop runner (`runner/` or local backend)**: runs only on `127.0.0.1` / `localhost` for real code compilation, sandboxing, or database verification. Never assume it exists in browser static hosting.
 
-把「阅读界面、数据分片、可选本地执行器」彻底解耦：纯静态托管即可完整阅读、检索、看图与记录阅读进度；回到电脑端启动本地服务后，再解锁编译运行与后端凭证验收。配套本地桌面/服务端工程（如交易工作台或 Agent 桌面原型）不强行静态化，而是提炼为一份站内**纯静态实战架构指南页**，用零截图内联 SVG 线框图讲透界面与链路。
+把「阅读界面、数据分片、可选本地执行器」彻底解耦：纯静态托管即可阅读、检索、看图、记录阅读进度及完成适用的静态自测。启动可用运行器后才能进行对应的真实运行与可信凭证验收。配套本地桌面/服务端工程（如交易工作台或 Agent 桌面原型）不强行静态化，而是提炼为一份站内**纯静态实战架构指南页**，用零截图内联 SVG 线框图讲透界面与链路。
 
 ## 2. Mobile Reading Standards / 手机端阅读适配标准
 
-Design for narrow phones (`390×844` and `375×667`) as first-class reading devices, not shrunken desktop pages:
+Design for narrow phones (390×844 and 375×667) and reflow at zoom, including 320 CSS px when applicable. Use the shared [reader design](reader-design.md) for hierarchy, navigation, search/Back, resume and focus.
 
-- **Zero horizontal overflow (`scrollWidth <= innerWidth`)**: apply `grid-template-columns: minmax(0, 1fr)` on single-column mobile grids; isolate wide tables, code blocks, and SVG diagrams inside `overflow-x: auto` containers with readable native font sizes.
-- **Unified bottom tab bar (`.mobile-tabbar`)**: on `@media (max-width: 900px)`, share one fixed 3–5 tab bottom navigation bar across all top-level HTML pages so learners switch between Main Book, Companion Guide, Library, and Radar with one thumb tap.
-  - Respect safe area insets: `padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px))`.
-  - Reserve bottom clearance on `body` (`padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px))`) and lift toast notifications above the bar so nothing is obscured.
-  - Support light and dark themes consistently and mark the active tab with `aria-current="page"`.
-- **Drawer + sticky section navigation**: collapse long sidebars into a toggleable mobile drawer with backdrop close and Escape key support; add Prev/Next bottom pagers and sticky horizontal section pills on multi-chapter guides.
+- **No page-level horizontal overflow**: use shrinkable layout tracks such as `minmax(0, 1fr)`, let prose wrap and isolate wide tables, code blocks and diagrams in locally scrollable regions with readable text and keyboard access where required. Reach the last actionable content at narrow widths and zoom.
+- **One persistent entry per action per breakpoint**: a single reader can use a compact top bar for directory/search. Add a bottom bar only for genuine peer destinations (e.g. main book and companion library) or a demonstrated one-handed access need. Choose the breakpoint to fit the layout. Keep the same destination entry across companion pages when useful; do not repeat directory, search or progress in two persistent bars.
+- **Fixed controls when needed**: reserve space for their measured height plus safe area (e.g. `env(safe-area-inset-bottom, 0px)`) only while present. Check toasts, final controls and visible keyboard focus are not obscured. Mark active destinations with appropriate semantics, such as `aria-current="page"`; support existing themes.
+- **Directory and section navigation**: collapse large sidebars into a disclosure or an accessible modal drawer. Use native `<dialog>` where suitable, with sensible initial focus, inert background, contained tab order, Escape and visible Close; retain backdrop dismissal for drawers where appropriate. Ordinary dismissal returns focus to the trigger; a chosen search result moves it to the destination. Add previous/next or local section anchors when useful, retaining canonical course order unless an explicit alternate path is active.
+- **Local status and accessibility**: state messages and search counts use a local live region when needed; ordinary feedback keeps focus. Hidden controls stay out of the keyboard order. Verify behavior with actual keyboard actions and visual reflow rather than checking just the presence of a drawer or bar.
 
-手机端以 `390px` 和 `375px` 为硬基准：严禁整页横向溢出；大表格、代码块与 SVG 图只在局部容器横向滚动；所有顶层页面接入统一的移动端底部 Tab 栏与安全区留白；目录抽屉支持遮罩关闭与键盘回退，长文库页配底部上一篇/下一篇翻页。
+手机端检查 390px、375px 和适用的放大/重排宽度。禁止整页横向溢出，大表格、代码和图解按需局部滚动。单一阅读器优先紧凑顶栏，仅有同级目的地或明确单手需求才用底栏；同一断点每个动作只有一个常驻入口。固定栏按实际高度及安全区留白，抽屉可键盘打开和关闭，选中结果后聚焦命中小节，最后一项操作与焦点不得被遮挡。
 
 ## 3. Asset & Payload Slimming / 资源瘦身三板斧
 
 Target **< 500 KB transferred on initial home load** over mobile cellular networks:
 
 1. **Split monolithic curriculum JSON**:
-   - Keep a lean `data/book-index.json` (navigation trees, titles, glossary terms, question summaries, and module stats).
+   - Keep a lean `data/book-index.json` (navigation trees, titles, glossary terms and aliases, learner-visible exercise prompts, searchable section references and module stats).
    - Emit per-chapter chunks under `data/chapters/<chapter-id>.json` and fetch on demand in `openUnit()` with in-memory `Promise` caching.
+   - Index learner-visible mechanism snippets and diagram labels either in the lean index or lazy searchable shards with stable section IDs. Exclude unrevealed answers, analyses, hidden tests and solution code from all learner-searchable resources.
    - Move optional cross-reference maps (e.g., Q&A radar jump mappings) into lazy JSON files loaded only when opening review dialogs or `?question=` deep links.
    - Remove `cache: 'no-store'` from static JSON fetches and use versioned query strings (`?v=<release>`) so browser and CDN caches work.
 2. **Lazy-load heavy diagram & runtime engines**:
@@ -46,21 +46,23 @@ Target **< 500 KB transferred on initial home load** over mobile cellular networ
 
 首屏网络传输控制在 500 KB 以内：单体大 JSON 拆成轻量索引 + 按章懒加载分片并取消 `no-store`；Mermaid / Dagre / Pyodide 全部改动态按需加载；头像压成 `160×160` WebP 并懒加载；配套系统指南优先用内联 SVG 线框图替代大体积截图。
 
-## 4. Honest Static-Mode Fallback / 静态模式探测与诚实打卡降级
+## 4. Honest Static-Mode Fallback / 静态模式与可信进度
 
-Static hosts have no `/api/run` or `/api/check` backend. Never leave buttons deadlocking with `501` errors or wiping saved progress on reload:
+Read the [learning progress contract](learning-design.md) for evidence types, assistance, historical passes and current drafts. A static deployment can offer reading and disclosed static self-checks; execution is available only via a configured, validated adapter.
 
-- **Zero-noise runner detection**:
-  - When `location.hostname` is not `localhost` / `127.0.0.1`, immediately set `runnerAvailable = false` without firing doomed `/api/*` probes that pollute console logs.
-  - On `localhost` / `127.0.0.1`, probe a lightweight `GET /api/health` endpoint once to distinguish the real local runner from a plain static file server.
-- **Graceful exercise & completion UX**:
-  - Clicking Run / Test in static mode displays a clear informational card explaining that sandbox execution requires the desktop local runner command, and offers a **one-click copy code** action plus reference-solution disclosure.
-  - Clicking Mark Complete in static mode records local reading progress in `localStorage` (`staticCompleted: true`) and updates the progress ring immediately.
-  - On page reload, `revalidateCompletedEvidence()` must **preserve** locally completed units when `runnerAvailable === false` instead of deleting them after failed `/api/check` calls.
-- **Evidence honesty contract (critical)**:
-  - Distinguish local reading progress (`staticCompleted`) from trusted server-verified execution proofs (`runProof`, `completionProof`). Label static completion honestly in UI copy and data fields; never claim that a static-mode checkmark proves learner Go/Python/SQL code compiled and passed tests.
+- **Quiet capability detection before interaction**:
+  - For a known standalone static candidate with no configured runtime endpoint, declare real execution unavailable. Do not send requests to nonexistent `/api/run` or `/api/check` endpoints.
+  - When a local runner is configured, distinguish it from a plain static file server via a bounded lightweight health check (e.g. `GET /api/health` on localhost). If a project explicitly supports a trusted remote/browser runtime, check and disclose that actual capability rather than inferring it from the page hostname.
+  - Show checking, unavailable or available status beside runner-dependent tasks before the learner attempts Run. Handle later disconnection as an environment issue, retain work and offer recovery.
+- **Usable alternatives**:
+  - When execution is unavailable, replace or clearly disable the Run/Test action with an explanation plus a real alternative such as **Copy code**, the actual setup command or a link to configure the runner. Offer labeled static self-checks where appropriate and reveal solutions only through the explicit assistance flow.
+  - Record reading through a clearly labeled **Mark read / 标记已读** action or disclosed reading criterion. Existing projects may retain compatible `staticCompleted` storage for reading records; label the indicator and denominator as reading.
+  - Keep separate static self-check and trusted real-run results. A successful static check, a copied snippet, a solution reveal or starting the runner cannot create real-run evidence.
+- **Persistence and evidence**:
+  - Restore reading and drafts independently of the runner; unavailable or failed revalidation must not wipe local reading progress or saved work. If proof validation is unavailable, show the previous recorded result/history with its scope or validation status; do not upgrade a cached value into current trusted proof.
+  - A previous pass can coexist with an unchecked/changed draft or later failure. Apply the same derived labels and counts in the exercise, course directory and progress panel. Only a valid result bound to the unit, submitted content and verifier can certify that execution.
 
-在非本地域名直接静默进入静态阅读模式（零无效 API 报错）；运行按钮降级为「静态模式说明 + 一键复制代码 + 参考答案」；标记完成写入本机 `localStorage` 且刷新后不被重校验清空。**红线**：代码和文案必须明确区分「本机静态阅读打卡」与「本地沙箱运行验收凭证」，绝不把静态勾选伪装成代码已通过测试的证明。
+静态页在操作前说明真实运行不可用或受限，并提供复制代码、实际配置方法或适用的静态自测。保留已读、草稿和历史结果；分别展示已读、静态自测通过、真实运行验证通过及本次状态。运行环境故障不算答错，历史结果不能替本次草稿背书。没有有效运行凭证时，禁用真实运行通过声明。
 
 ## 5. Dead-Link & Subpath Hygiene / 死链与子路径兼容规范
 
@@ -76,7 +78,9 @@ GitHub Pages project sites serve under `/<repo-name>/`, whereas custom domains a
 
 ## 6. Dual-Track Publishing Workflow / GitHub Pages + 静态托管双轨发布流程
 
-1. **Keep `main` as source of truth**: commit source edits, chunk-generation scripts, and mobile styles cleanly on `main`.
+Follow this workflow when publication is authorized. Respect the project source branch and user-specified Git constraints.
+
+1. **Keep the source branch as the source of truth**: include source edits, chunk-generation scripts and mobile styles in the candidate used for the release.
 2. **Verify GitHub Pages build source before assuming auto-deploy**:
    - Inspect repo Pages config (`build_type`: `legacy` vs `workflow`).
    - If `build_type` is `legacy` (`gh-pages` branch), sync the built `interactive/` directory into `gh-pages` with a `.nojekyll` file via a clean temporary worktree, then push both `main` and `gh-pages` so production never lags on an old commit.
@@ -90,12 +94,12 @@ GitHub Pages project sites serve under `/<repo-name>/`, whereas custom domains a
 
 ## 7. P0–P2 Prioritized Verification Gate / P0–P2 分级验收标准
 
-Audit every top-level page and representative unit across desktop (`1440×900`) and narrow mobile (`390×844`, `375×667`) viewports using Playwright, triaging findings into three tiers:
+Audit every top-level page and representative unit across desktop (1440×900) and narrow mobile (390×844, 375×667) viewports using Playwright. Include applicable narrow/zoom reflow, keyboard operation and the [learner-path acceptance scenarios](acceptance-and-evidence.md). For long courses, also traverse all generated reader routes at narrow width to check page errors and overflow. Triage findings into three tiers:
 
 | Priority | Failure Class | Release Gate |
 |---|---|---|
-| **P0 (Blocker)** | Page 404/500, uncaught JS error, broken static completion / reload progress wipe, 501 console failures on primary buttons, >2 MB blocking initial payload on mobile, stale production deployment | **Must be 0 before shipping** |
-| **P1 (UX / Integrity)** | Horizontal overflow (`scrollWidth > innerWidth`) on 390px or 375px, subpath-breaking root `/` links, missing/misaligned mobile bottom tabbar, broken images or unrendered lazy SVGs, unreadable diagrams | **Must be 0 across all core routes** |
+| **P0 (Blocker)** | Page 404/500, uncaught JS error, keyboard trap, inaccessible core action, false/forged completion, broken learning/lookup/Back/retry/resume path, reload wiping reading or drafts, failed required runner/fallback action, >2 MB blocking initial payload on mobile, stale production deployment | **Must be 0 before shipping** |
+| **P1 (UX / Integrity)** | Page-level horizontal overflow (scrollWidth > innerWidth), duplicate persistent entries, fixed controls obscuring content/focus, subpath-breaking root links, broken images or unrendered lazy SVGs, unreadable diagrams (promote to P0 when a core path becomes unusable) | **Must be 0 across all core routes** |
 | **P2 (Polish)** | Minor metadata version drift, unindexed optional extra labs, third-party video iframe mobile fallback links, additional inline SVG architecture walkthroughs | **Track and batch in follow-up iterations** |
 
-A release passes only when automated static scans report **0 broken links/assets**, and live Playwright checks report **0 page errors, 0 failed requests, 0 horizontal overflow, verified reload persistence of static completion, and verified cross-page relative navigation**.
+A release passes only when scoped static scans report **0 broken links/assets**, and actual browser checks report **0 page errors, 0 unexpected failed requests, 0 page-level horizontal overflow**, verified cross-page navigation and persistence, before-click runtime disclosure, truthful progress and successful core learner paths with keyboard and mobile controls. Record intentionally induced runner/network failures and their expected recovery separately. Verify the live URL after authorized deployment; unexecuted scenarios remain unverified.

@@ -1,8 +1,8 @@
 # Interactive Tutorial Builder · 互动教程构建器
 
-**中文** · 一个用于构建、重构和验收浏览器交互式技术教程的 Codex Skill。把技术材料组织成连贯文章、可运行练习、可检索的知识点和有证据的完成记录。
+**中文** · 一个用于构建、重构和验收浏览器交互式技术教程的 Codex Skill。把技术材料组织成适合长读与快速查阅的教程，让练习反馈可执行、进度可追溯。
 
-**English** · A reusable Codex skill for building, refactoring and verifying browser-based technical tutorials, with readable articles, runnable exercises, knowledge search and evidence-backed completion.
+**English** · A reusable Codex skill for building, refactoring and verifying browser-based technical tutorials, with continuous reading, fast knowledge lookup, actionable practice feedback and evidence-backed progress.
 
 ## 适用场景 / When to use it
 
@@ -22,9 +22,17 @@ This repository provides a workflow, references and an evidence verifier. Reader
 
 Not intended for PDF-only books, static documentation, CLI/notebook/hardware labs or standalone UI mockups. Domain accuracy and real learner outcomes require their own evidence.
 
+## 阅读与练习体验 / Reader and practice guidance
+
+- **长读与查阅 / Reading and lookup** · 连续阅读、首屏目标、目录分组与课程顺序独立，搜索直达小节且支持返回原位置。Deep links take priority over saved positions; directory grouping preserves the canonical previous/next order unless an alternate path is explicitly entered.
+- **可信练习 / Trustworthy practice** · 按能力设计任务，提供具体错因与下一步，保留草稿和作答顺序，区分历史通过、本次尝试和获得辅助后的通过。Tasks match the target capability, preserve attempts and drafts, and distinguish assisted practice, historical success and current evidence.
+- **证据进度 / Evidence and progress** · 分开标记已读、静态自测与真实运行验证；运行不可用前置说明，提供复制或配置等可用动作。Reading, self-checks and verified execution use distinct evidence and labels.
+- **移动与无障碍 / Mobile and accessibility** · 每个断点避免重复入口，按需选择顶栏或底栏，规范模态焦点、Escape、局部播报与窄屏重排。Use task-appropriate navigation, predictable keyboard focus and locally scrollable wide content.
+- **体验验收 / Learner-path acceptance** · 对首次学习、查阅返回、答错重试和续读进行动作与可观察结果验证。Keyboard traps, misleading completion and broken core learner paths are release blockers.
+
 ## v0.3.0 更新 / What's new
 
-- **移动端静态电子书发布 / Mobile static publishing**（`references/mobile-static-publishing.md`）：完整沉淀纯前端静态书分层架构、手机端 `390px`/`375px` 零溢出适配与统一底部导航栏、首屏资源瘦身（`book-index.json` + 按章分片 + Mermaid/Dagre 懒加载 + WebP/内联 SVG 线框图）、静态模式诚实打卡降级、相对路径死链审计、`gh-pages`/静态云托管双轨发布流程，以及 P0–P2 分级 Playwright 验收门槛。Full playbook for mobile-first static book architecture, unified bottom tabbar, payload slimming, honest static-mode completion fallback, subpath link hygiene, dual-track publishing, and P0–P2 Playwright release gates.
+- **移动端静态电子书发布 / Mobile static publishing**（`references/mobile-static-publishing.md`）：完整沉淀纯前端静态书分层架构、手机端 `390px`/`375px` 重排与按需导航、首屏资源瘦身（`book-index.json` + 按章分片 + Mermaid/Dagre 懒加载 + WebP/内联 SVG 线框图）、静态模式诚实打卡降级、相对路径死链审计、`gh-pages`/静态云托管双轨发布流程，以及 P0–P2 分级 Playwright 验收门槛。Full playbook for mobile-first static book architecture, task-appropriate mobile navigation, payload slimming, honest static-mode reading and execution fallback, subpath link hygiene, dual-track publishing, and P0–P2 Playwright release gates.
 
 ## v0.2.0 更新 / What's new
 
@@ -41,10 +49,10 @@ These additions guide the implementing agent; they are not bundled UI features. 
 
 1. 先明确起点、目标任务和成功证据，再安排先修关系。Define starting capability, target task and evidence before ordering prerequisites.
 2. 场景、机制、例子、修改任务和反馈围绕同一个技术对象。Keep the scenario, mechanism, example, task and feedback about the same object.
-3. 页面结构服从阅读任务；不强制每课采用固定步数。Let the reading task determine the UI instead of enforcing a fixed step count.
+3. 页面结构服从长读、查阅与练习任务，按需使用分栏和导航。Let the learner task determine the layout, panes and navigation.
 4. 起始代码应暴露目标问题，参考答案应通过可信测试。The starter should expose the intended problem; the reference solution should pass trusted tests.
-5. 点击和本地勾选不等于代码运行证明。Clicks and local checkmarks are not proof of execution.
-6. 内容、runtime、浏览器与教学设计分别验收。Verify content, runtime, browser and pedagogy independently.
+5. 区分已读、静态自测、真实运行验证、历史通过和当前草稿状态。Distinguish reading, static self-check, verified execution, historical passes and current drafts.
+6. 内容、runtime、浏览器与教学设计分别验收；用真实用户动作和可观察结果核对核心路径。Verify content, runtime, browser and pedagogy independently using actual actions and observable outcomes.
 7. 自动化校验不证明真人保持率或独立迁移能力。Automated checks do not prove retention or independent transfer.
 
 ## 与示例项目的关系 / Related projects
@@ -87,11 +95,11 @@ Use `$tutorial-color-design` for palette audits or `$interactive-tutorial-builde
 
 ```text
 用 $interactive-tutorial-builder 重构这套 Agent 教程。
-保留内容与练习契约，改进连续阅读、知识点搜索和图解，并核对机制深度。
+保留内容与练习契约，检查首次学习、精确查阅与返回、答错重试和续读，核对机制深度与进度证据。
 
 Use $interactive-tutorial-builder to refactor this Agent tutorial.
-Preserve content and exercise contracts, improve continuous reading,
-knowledge search and diagrams, and audit mechanism depth.
+Preserve content and exercise contracts; audit first learning, precise lookup and Back,
+retry and resume, mechanism depth and progress evidence.
 ```
 
 ```text
@@ -114,6 +122,7 @@ skills/interactive-tutorial-builder/
     reader-design.md
     content-refresh.md
     acceptance-and-evidence.md
+    mobile-static-publishing.md
   scripts/verify_tutorial_evidence.py
 skills/tutorial-color-design/
   SKILL.md
@@ -123,9 +132,9 @@ scripts/
 tests/
 ```
 
-`SKILL.md` 按任务指向详细参考。新增的阅读设计与内容更新参考采用中英对照；原有技术合同及校验器接口以英文维护。
+`SKILL.md` 按任务指向详细参考。阅读、学习、验收和静态发布指南按任务入口使用；内容更新指南保留中英对照。
 
-`SKILL.md` routes each task to its relevant reference. The new reader-design and content-refresh references include Chinese and English; existing technical contracts and verifier interfaces remain in English.
+`SKILL.md` routes each task to its relevant reference. Read the reader, learning, acceptance and static-publishing guides at the relevant decision points; use the content-refresh guide for mechanism coverage.
 
 证据校验器检查报告完整性、文件摘要与候选版本绑定；不执行课程，也不自动判断教学质量。格式见 [验收与证据合同](skills/interactive-tutorial-builder/references/acceptance-and-evidence.md)。
 
@@ -137,7 +146,9 @@ The verifier checks report completeness, file digests and candidate binding. It 
 python3 -m pip install -r requirements-dev.txt
 python3 -m unittest discover -s tests -v
 python3 scripts/validate_skill.py skills/interactive-tutorial-builder
+python3 scripts/validate_skill.py skills/tutorial-color-design
 python3 scripts/check_repository.py
+git diff --check
 ```
 
 CI 使用 Python 3.11。Skill 和证据校验器没有第三方运行依赖；开发校验器使用 PyYAML。发布检查扫描 Git 已跟踪文件，新文件应先加入索引再检查。
@@ -152,7 +163,7 @@ Keep credentials, browser profiles, real user data, internal URLs, private sourc
 
 ## 版本与许可证 / Version and license
 
-当前版本 / Current version: **v0.2.0**. See [CHANGELOG.md](CHANGELOG.md).
+版本记录 / Version history: [CHANGELOG.md](CHANGELOG.md).
 
 不兼容的合同修改升 major，兼容新增能力升 minor，文档与兼容修正升 patch。
 
